@@ -157,21 +157,71 @@ button:hover {
 
 </main>
 
+
 <script>
+const questions = [
+  {
+    question: "Namjoon 'Hadi ortalığı toparlayalım.' dediğinde hangi üyeler ona trip atmıştır?",
+    options: [
+      "Jimin – Jungkook",
+      "Hoseok – Jungkook",
+      "Taehyung – Jimin",
+      "Jungkook – Hoseok"
+    ],
+    answer: 2
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let username = "";
+
 function startQuiz() {
-  const username = document.getElementById("username").value.trim();
+  username = document.getElementById("username").value.trim();
 
   if (!username) {
     document.getElementById("message").textContent =
-      "Lütfen kullanıcı adını gir.";
+      "Lütfen isminizi giriniz.";
     return;
   }
 
-  localStorage.setItem("tarmyUsername", username);
+  document.querySelector(".container").innerHTML = `
+    <div class="top-label">TR-ARMY QUIZ · 2026</div>
+    <h1>QUESTION <span>01</span></h1>
+    <p class="description">${questions[0].question}</p>
+    <div id="options"></div>
+    <p id="message"></p>
+  `;
 
-  document.getElementById("message").textContent =
-    "Test soruları bir sonraki aşamada eklenecek!";
+  questions[0].options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.style.margin = "10px auto";
+    button.onclick = () => checkAnswer(index);
+    document.getElementById("options").appendChild(button);
+  });
 }
+
+function checkAnswer(selected) {
+  const buttons = document.querySelectorAll("#options button");
+  buttons.forEach(button => button.disabled = true);
+
+  const correct = questions[currentQuestion].answer;
+  const message = document.getElementById("message");
+
+  if (selected === correct) {
+    score++;
+    message.textContent = "DOĞRU CEVAP!";
+    message.style.color = "#8bd49b";
+  } else {
+    message.textContent = "YANLIŞ CEVAP!";
+    message.style.color = "#ff7777";
+  }
+
+  buttons[correct].style.background = "#287a48";
+}
+</script>
+
 </script>
 
 </body>
