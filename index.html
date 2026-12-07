@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-ARMY QUIZ V2</title>
+
+<style>
+:root {
+  --red: #b51f2b;
+  --white: #f5f2ed;
+  --black: #171717;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.top-label {
+  color: var(--red);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(48px, 12vw, 90px);
+  line-height: 0.95;
+  letter-spacing: -5px;
+  margin-bottom: 18px;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #aaa;
+  margin-bottom: 45px;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d0d0d0;
+  margin: 0 auto 30px;
+  max-width: 430px;
+}
+
+input {
+  width: 100%;
+  max-width: 350px;
+  padding: 16px;
+  background: transparent;
+  border: 1px solid #666;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+input:focus {
+  border-color: var(--red);
+}
+
+button {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+  padding: 17px;
+  border: none;
+  background: var(--red);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #d12b38;
+}
+
+.footer {
+  margin-top: 55px;
+  font-size: 10px;
+  color: #777;
+  letter-spacing: 2px;
+}
+
+#message {
+  color: #ff7777;
+  font-size: 13px;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <div class="top-label">THE SECOND EDITION · 2026</div>
+
+  <h1>T-ARMY<br><span>QUIZ.</span></h1>
+
+  <div class="subtitle">DİLİ VE EDEBİYATI</div>
+
+  <p class="description">
+    Fandomun hafızasına ne kadar güveniyorsun?
+    Kendini test etmeye hazır mısın?
+    Bu kez seviyeni öğrenme zamanı.
+  </p>
+
+  <input
+    type="text"
+    id="username"
+    placeholder="Twitter / X kullanıcı adın"
+    maxlength="30"
+  >
+
+  <button onclick="startQuiz()">TESTE BAŞLA →</button>
+
+  <p id="message"></p>
+
+  <div class="footer">
+    BTS · ARMY CULTURE · T-ARMY QUIZ V2
+  </div>
+
+</main>
+
+<script>
+function startQuiz() {
+  const username = document.getElementById("username").value.trim();
+
+  if (!username) {
+    document.getElementById("message").textContent =
+      "Lütfen kullanıcı adını gir.";
+    return;
+  }
+
+  localStorage.setItem("tarmyUsername", username);
+
+  document.getElementById("message").textContent =
+    "Test soruları bir sonraki aşamada eklenecek!";
+}
+</script>
+
+</body>
+</html>
