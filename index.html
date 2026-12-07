@@ -30,6 +30,10 @@ body {
   padding: 24px;
 }
 
+body.quiz-active {
+  align-items: flex-start;
+}
+
 .container {
   width: 100%;
   max-width: 650px;
@@ -123,27 +127,139 @@ button:hover {
   font-size: 13px;
   margin-top: 12px;
 }
+
+/* SORU KARTLARI */
+
+.question-card {
+  background: #222;
+  border: 1px solid #444;
+  padding: 24px;
+  margin: 22px 0;
+  text-align: left;
+  border-radius: 12px;
+}
+
+.question-number {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.question-title {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  padding: 15px 18px;
+  border: 1px solid #777;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.option:hover {
+  background: #ddd5ce;
+}
+
+.option.selected {
+  background: #8f1520;
+  border-color: #8f1520;
+  color: white;
+}
+
+.option.correct {
+  background: #e58b91;
+  border-color: #e58b91;
+  color: #171717;
+}
+
+.option.incorrect {
+  background: #5a2529;
+  border-color: #5a2529;
+  color: white;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.option:disabled:hover {
+  background: inherit;
+}
+
+.finish-button {
+  margin: 35px auto;
+  border-radius: 12px;
+  background: var(--red);
+  max-width: 350px;
+}
+
+.result-panel {
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.result-title {
+  color: var(--red);
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.result-score {
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.result-text {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
   <div class="top-label">THE SECOND EDITION · 2026</div>
 
   <h1>TR-ARMY<br><span>CEHENNEMİ QUİZİ- 2</span></h1>
 
-  <div class="subtitle">TR-ARMY DİLİ VE EDEBİYATI </div>
+  <div class="subtitle">TR-ARMY DİLİ VE EDEBİYATI</div>
 
   <p class="description">
-    Bu test @librakubikulars tarafından hazırlanmıştır. 
-  
+    Bu test @librakubikulars tarafından hazırlanmıştır.
   </p>
 
   <input
     type="text"
     id="username"
-    placeholder=" Lütfen isminizi giriniz"
+    placeholder="Lütfen isminizi giriniz"
     maxlength="30"
   >
 
@@ -157,8 +273,8 @@ button:hover {
 
 </main>
 
-
 <script>
+
 const questions = [
   {
     question: "Namjoon 'Hadi ortalığı toparlayalım.' dediğinde hangi üyeler ona trip atmıştır?",
@@ -172,11 +288,12 @@ const questions = [
   }
 ];
 
-let currentQuestion = 0;
-let score = 0;
 let username = "";
+let selectedAnswers = [];
+let quizFinished = false;
 
 function startQuiz() {
+
   username = document.getElementById("username").value.trim();
 
   if (!username) {
@@ -185,42 +302,160 @@ function startQuiz() {
     return;
   }
 
-  document.querySelector(".container").innerHTML = `
-    <div class="top-label">TR-ARMY QUIZ · 2026</div>
-    <h1>QUESTION <span>01</span></h1>
-    <p class="description">${questions[0].question}</p>
-    <div id="options"></div>
-    <p id="message"></p>
-  `;
+  selectedAnswers = Array(questions.length).fill(null);
+  quizFinished = false;
 
-  questions[0].options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.textContent = option;
-    button.style.margin = "10px auto";
-    button.onclick = () => checkAnswer(index);
-    document.getElementById("options").appendChild(button);
+  document.body.classList.add("quiz-active");
+
+  const container = document.querySelector(".container");
+  container.innerHTML = "";
+
+  const label = document.createElement("div");
+  label.className = "top-label";
+  label.textContent = "TR-ARMY QUIZ · 2026";
+  container.appendChild(label);
+
+  const heading = document.createElement("h1");
+  heading.textContent = "TR-ARMY";
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "description";
+  subtitle.textContent = "Soruları cevaplayın. Cevaplarınızı testi bitirene kadar değiştirebilirsiniz.";
+
+  container.appendChild(heading);
+  container.appendChild(subtitle);
+
+  questions.forEach((question, index) => {
+    createQuestionCard(question, index, container);
   });
+
+  const finishButton = document.createElement("button");
+  finishButton.className = "finish-button";
+  finishButton.textContent = "TESTİ BİTİR →";
+  finishButton.onclick = finishQuiz;
+
+  container.appendChild(finishButton);
+
+  const message = document.createElement("p");
+  message.id = "message";
+  container.appendChild(message);
 }
 
-function checkAnswer(selected) {
-  const buttons = document.querySelectorAll("#options button");
-  buttons.forEach(button => button.disabled = true);
+function createQuestionCard(question, index, container) {
 
-  const correct = questions[currentQuestion].answer;
-  const message = document.getElementById("message");
+  const card = document.createElement("div");
+  card.className = "question-card";
 
-  if (selected === correct) {
-    score++;
-    message.textContent = "DOĞRU CEVAP!";
-    message.style.color = "#8bd49b";
-  } else {
-    message.textContent = "YANLIŞ CEVAP!";
-    message.style.color = "#ff7777";
-  }
+  const number = document.createElement("div");
+  number.className = "question-number";
+  number.textContent = "QUESTION " + String(index + 1).padStart(2, "0");
 
-  buttons[correct].style.background = "#287a48";
+  const title = document.createElement("p");
+  title.className = "question-title";
+  title.textContent = question.question;
+
+  const options = document.createElement("div");
+  options.className = "options";
+  options.id = "options-" + index;
+
+  question.options.forEach((option, optionIndex) => {
+
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+
+    button.onclick = function() {
+
+      if (quizFinished) return;
+
+      selectedAnswers[index] = optionIndex;
+
+      const allOptions = options.querySelectorAll(".option");
+
+      allOptions.forEach((item, i) => {
+        item.classList.toggle("selected", i === optionIndex);
+      });
+
+    };
+
+    options.appendChild(button);
+
+  });
+
+  card.appendChild(number);
+  card.appendChild(title);
+  card.appendChild(options);
+
+  container.appendChild(card);
 }
-</script>
+
+function finishQuiz() {
+
+  if (quizFinished) return;
+
+  quizFinished = true;
+
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((question, index) => {
+
+    const selected = selectedAnswers[index];
+    const correct = question.answer;
+
+    if (selected === null) {
+      unanswered++;
+    }
+
+    if (selected === correct) {
+      score++;
+    }
+
+    const options = document.querySelectorAll("#options-" + index + " .option");
+
+    options.forEach((button, optionIndex) => {
+
+      button.disabled = true;
+
+      if (optionIndex === correct) {
+        button.classList.add("correct");
+      }
+
+      if (selected === optionIndex && selected !== correct) {
+        button.classList.add("incorrect");
+      }
+
+    });
+
+  });
+
+  const finishButton = document.querySelector(".finish-button");
+  finishButton.remove();
+
+  const result = document.createElement("div");
+  result.className = "result-panel";
+
+  const title = document.createElement("div");
+  title.className = "result-title";
+  title.textContent = "TEST TAMAMLANDI";
+
+  const scoreText = document.createElement("div");
+  scoreText.className = "result-score";
+  scoreText.textContent = score + " / " + questions.length;
+
+  const explanation = document.createElement("p");
+  explanation.className = "result-text";
+  explanation.textContent =
+    username + ", testi tamamladınız. " +
+    "Cevaplanmayan soru sayısı: " + unanswered + ".";
+
+  result.appendChild(title);
+  result.appendChild(scoreText);
+  result.appendChild(explanation);
+
+  document.querySelector(".container").appendChild(result);
+
+}
 
 </script>
 
