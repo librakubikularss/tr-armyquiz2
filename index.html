@@ -784,7 +784,8 @@ const questions = [
 }
 
 ];
-  // Kullanıcının cevapları
+ 
+// Kullanıcının cevapları
 let userAnswers = new Array(questions.length).fill(null);
 let userName = "";
 
@@ -793,37 +794,35 @@ function startQuiz() {
     const nameInput = document.getElementById("user-name");
     userName = nameInput.value.trim();
 
-    if (userName === "") {
-        alert("Lütfen önce isminizi giriniz.");
+    if (!userName) {
+        document.getElementById("message").textContent =
+            "Lütfen önce isminizi giriniz.";
         return;
     }
 
+    document.getElementById("message").textContent = "";
     document.getElementById("start-screen").style.display = "none";
     document.getElementById("quiz-screen").style.display = "block";
 
     renderQuestions();
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo(0, 0);
 }
 
 // Soruları ekrana yerleştir
 function renderQuestions() {
-    const questionsContainer = document.getElementById("questions");
-
-    questionsContainer.innerHTML = "";
+    const container = document.getElementById("questions");
+    container.innerHTML = "";
 
     questions.forEach((question, index) => {
-        const questionCard = document.createElement("div");
-        questionCard.className = "question-card";
+        const card = document.createElement("div");
+        card.className = "question-card";
 
         let imageHTML = "";
 
         if (question.image) {
             imageHTML = `
-                <div class="question-image-placeholder">
+                <div class="visual-placeholder">
                     GÖRSEL ${index + 1}
                 </div>
             `;
@@ -838,23 +837,21 @@ function renderQuestions() {
             optionsHTML += `
                 <button
                     type="button"
-                    class="option-button ${selected}"
+                    class="option ${selected}"
                     onclick="selectAnswer(${index}, ${optionIndex})"
                 >
-                    <span class="option-letter">
-                        ${String.fromCharCode(65 + optionIndex)}
-                    </span>
-                    <span>${option}</span>
+                    <span>${String.fromCharCode(65 + optionIndex)}.</span>
+                    ${option}
                 </button>
             `;
         });
 
-        questionCard.innerHTML = `
+        card.innerHTML = `
             <div class="question-number">
                 QUESTION ${String(index + 1).padStart(2, "0")}
             </div>
 
-            <h3>${question.question}</h3>
+            <h3 class="question-title">${question.q}</h3>
 
             ${imageHTML}
 
@@ -863,7 +860,7 @@ function renderQuestions() {
             </div>
         `;
 
-        questionsContainer.appendChild(questionCard);
+        container.appendChild(card);
     });
 }
 
@@ -873,7 +870,7 @@ function selectAnswer(questionIndex, optionIndex) {
     renderQuestions();
 }
 
-// Doğru cevap sayısını hesapla
+// Puan hesapla
 function calculateScore() {
     let score = 0;
 
@@ -886,7 +883,7 @@ function calculateScore() {
     return score;
 }
 
-// Seviyeyi belirle
+// Seviye belirle
 function getLevel(score) {
     if (score <= 5) {
         return {
@@ -943,12 +940,10 @@ function finishQuiz() {
 
     if (unanswered > 0) {
         const confirmFinish = confirm(
-            `${unanswered} soruyu boş bıraktınız. Yine de testi bitirmek istiyor musunuz?`
+            `${unanswered} soruyu boş bıraktınız. Yine de bitirmek istiyor musunuz?`
         );
 
-        if (!confirmFinish) {
-            return;
-        }
+        if (!confirmFinish) return;
     }
 
     const score = calculateScore();
@@ -967,8 +962,5 @@ function finishQuiz() {
     document.getElementById("result-message").textContent =
         result.message;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo(0, 0);
 }
