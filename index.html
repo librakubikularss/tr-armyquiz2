@@ -24,19 +24,13 @@ body {
   color: var(--white);
   font-family: Arial, sans-serif;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-body.quiz-active {
-  align-items: flex-start;
+  padding: 35px 20px;
 }
 
 .container {
   width: 100%;
-  max-width: 650px;
+  max-width: 720px;
+  margin: auto;
   text-align: center;
 }
 
@@ -67,7 +61,7 @@ h1 span {
   font-size: 14px;
   letter-spacing: 3px;
   color: #aaa;
-  margin-bottom: 45px;
+  margin-bottom: 35px;
 }
 
 .description {
@@ -75,7 +69,7 @@ h1 span {
   line-height: 1.8;
   color: #d0d0d0;
   margin: 0 auto 30px;
-  max-width: 430px;
+  max-width: 450px;
 }
 
 input {
@@ -154,6 +148,34 @@ button:hover {
   color: var(--white);
 }
 
+/* GÖRSEL ALANI */
+
+.visual-placeholder {
+  width: 100%;
+  min-height: 190px;
+  background: #303030;
+  border: 1px dashed #777;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 20px;
+}
+
+.visual-placeholder img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* ŞIKLAR */
+
 .options {
   display: flex;
   flex-direction: column;
@@ -209,7 +231,6 @@ button:hover {
   margin: 35px auto;
   border-radius: 12px;
   background: var(--red);
-  max-width: 350px;
 }
 
 .result-panel {
@@ -228,7 +249,7 @@ button:hover {
 }
 
 .result-score {
-  font-size: 35px;
+  font-size: 38px;
   font-weight: bold;
   margin-bottom: 12px;
 }
@@ -239,12 +260,30 @@ button:hover {
   line-height: 1.7;
 }
 
+@media (max-width: 480px) {
+  body {
+    padding: 25px 14px;
+  }
+
+  .question-card {
+    padding: 18px;
+  }
+
+  .question-title {
+    font-size: 15px;
+  }
+
+  h1 span {
+    font-size: 0.48em;
+    letter-spacing: -1px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<main class="container">
+<main class="container" id="mainContainer">
 
   <div class="top-label">THE SECOND EDITION · 2026</div>
 
@@ -276,6 +315,7 @@ button:hover {
 <script>
 
 const questions = [
+
   {
     question: "Namjoon 'Hadi ortalığı toparlayalım.' dediğinde hangi üyeler ona trip atmıştır?",
     options: [
@@ -285,7 +325,349 @@ const questions = [
       "Jungkook – Hoseok"
     ],
     answer: 2
+  },
+
+  {
+    question: "Louder than Bomb’u kaybettiğimiz konser hangisidir?",
+    options: [
+      "Madrid",
+      "Las Vegas",
+      "Münih",
+      "Kuala Lumpur"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Jungkook’un yılın sonlarına doğru ortaya çıkan hobisi nedir?",
+    options: [
+      "Bisikletler",
+      "Kameralar",
+      "Ahşap şekillendirme",
+      "Sabah koşuları"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Arirang hangi gün çıkmıştır?",
+    options: [
+      "Kurban Bayramı’nın 1. günü",
+      "Kurban Bayramı’nın 2. günü",
+      "Ramazan Bayramı’nın 1. günü",
+      "Ramazan Bayramı’nın 2. günü"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Bu omuzlar kime ait?",
+    image: true,
+    options: [
+      "Yoongi",
+      "Jungkook",
+      "Namjoon",
+      "Taehyung"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Bu koreografi hangi şarkıya aittir?",
+    image: true,
+    options: [
+      "Hooligan",
+      "2.0",
+      "IDOL",
+      "DNA"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Buldok olayı nedir?",
+    image: true,
+    options: [
+      "Jungkook’un yayın açıp 12 tane yemesi",
+      "Go açıldığı için gümrükte el koyulması",
+      "Jungkook’un içinde ismini araması",
+      "Yerirken paylaşan bir ARMY’ye Jimin’in DM atması"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Efsanevi MIC Drop Türkçe çeviri parodisinde aşağıdakilerden hangisi yoktur?",
+    image: true,
+    options: [
+      "Ben uzaylıyım o yüzden yeşilim",
+      "Biz kızız ondan etek giyiyoruz",
+      "Baya boş yaptın",
+      "İstediğimi yapmam seni neden rahatsız ediyor"
+    ],
+    answer: 3
+  },
+
+  {
+    question: "Bu ikilinin olayı nedir?",
+    image: true,
+    options: [
+      "Run BTS’de asla oyun kazanamamaları",
+      "Yayında birbirlerine sataşmaları",
+      "Taehyung’un hep Yoongi’nin kucağına oturması",
+      "Instagram’dan birbirlerine absürt yorum atmaları"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Bu fotoğrafın olayı nedir?",
+    image: true,
+    options: [
+      "Golden Disc Award",
+      "MAMA ödülleri",
+      "Askerlik sonrası ilk Jin postu",
+      "Jin’in duygusal teşekkür mesajına koyduğu resim"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Merve nerelidir?",
+    image: true,
+    options: [
+      "Kahramanmaraş",
+      "Diyarbakır",
+      "Şanlıurfa",
+      "Elazığ"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Ne dinliyorlar?",
+    image: true,
+    options: [
+      "Body to Body",
+      "No.29",
+      "Hooligan",
+      "Like Animals"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Kimin ayağı?",
+    image: true,
+    options: [
+      "Namjoon",
+      "Yoongi",
+      "Taehyung",
+      "Hoseok"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Bahsettiği teaser hangi MV’ye aittir?",
+    image: true,
+    options: [
+      "Normal",
+      "Hooligan",
+      "2.0",
+      "SWIM"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Barış Manço çocuklara ne söylüyor?",
+    image: true,
+    options: [
+      "Namjoon’un en sevdiği Michael Jackson şarkısı",
+      "Arirang türküsü",
+      "IDOL sample’ı olan bir şarkı",
+      "Arkadaşım eşek"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Grammy açıklamasında hangi üyenin arka planında LOL vardır?",
+    image: true,
+    options: [
+      "Taehyung",
+      "Jungkook",
+      "Hoseok",
+      "Jin"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "TRT’ye küfür etme sebebi nedir?",
+    image: true,
+    options: [
+      "World Cup devre arası şovunda BTS’i göstermemesi",
+      "Canlı oylama esnasında sonuçları ekrana yansıtmaması",
+      "BTS’in katıldığı MAMA ödülünü yayınlamaması",
+      "BTS hakkında yalan haber yapması"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Cyle abi olayı nedir?",
+    image: true,
+    options: [
+      "BTS Türkiye’ye gelecek demiştir",
+      "Jin koşu yaparken imza almıştır",
+      "Jungkook’un Calvin Klein çekimlerini yapan abi",
+      "BTS’le resim çekilmiştir"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Instagram’da açıklamaya yazılan BTS üyesi hangisidir?",
+    image: true,
+    options: [
+      "Jimin",
+      "Taehyung",
+      "Jungkook",
+      "Hoseok"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "SWIM Titanic pozunda en öndeki üye kimdir?",
+    image: true,
+    options: [
+      "Yoongi",
+      "Jimin",
+      "Namjoon",
+      "Jungkook"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Kırmızı şeritte yazan yazı nedir?",
+    image: true,
+    options: [
+      "Who is your love",
+      "What is your love song",
+      "What do you think about love",
+      "Love is what"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Killin' It Girl’ün Türkçesi nedir?",
+    options: [
+      "Bağırttın kızım",
+      "Koparttın kızım",
+      "Geberttin kızım",
+      "Öldürdün kızım"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Namjoon’un müzesinin adı nedir?",
+    options: [
+      "Semoma",
+      "SFMOMA",
+      "Symemo",
+      "Sfmemo"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "“Amim eğleniyor” yazan kimdir?",
+    image: true,
+    options: [
+      "Jin",
+      "Hoseok",
+      "Jimin",
+      "Yoongi"
+    ],
+    answer: 0
+  },
+
+  {
+    question: "Namjoon’un İngilizcesini geliştirdiği dizi hangisidir?",
+    options: [
+      "How I Met Your Mother",
+      "Lost",
+      "The Walking Dead",
+      "Friends"
+    ],
+    answer: 3
+  },
+
+  {
+    question: "Taehyung’un annesinin Seul’e yollarken aldığı ceketin rengi nedir?",
+    options: [
+      "Mavi",
+      "Kırmızı",
+      "Sarı",
+      "Mor"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Manifest hangi şarkıyı söylüyor?",
+    image: true,
+    options: [
+      "Body to Body",
+      "Dynamite",
+      "SWIM",
+      "Butter"
+    ],
+    answer: 2
+  },
+
+  {
+    question: "Buradaki soru nedir?",
+    image: true,
+    options: [
+      "Single or album",
+      "Solo or Bangtan",
+      "Dance or rap",
+      "No More Dreams or Danger"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Jungkook’un burada paylaşmak istemediği yaprak nedir?",
+    image: true,
+    options: [
+      "Servi yaprağı",
+      "Perilla yaprağı",
+      "Defne yaprağı",
+      "Yonca yaprağı"
+    ],
+    answer: 1
+  },
+
+  {
+    question: "Jungkook “Hediyelerime dokunmayın” deyince Hoseok ona ne fırlatmıştır?",
+    image: true,
+    options: [
+      "Kivi",
+      "Muz",
+      "Çilek",
+      "Elma"
+    ],
+    answer: 1
   }
+
 ];
 
 let username = "";
@@ -305,9 +687,7 @@ function startQuiz() {
   selectedAnswers = Array(questions.length).fill(null);
   quizFinished = false;
 
-  document.body.classList.add("quiz-active");
-
-  const container = document.querySelector(".container");
+  const container = document.getElementById("mainContainer");
   container.innerHTML = "";
 
   const label = document.createElement("div");
@@ -317,12 +697,12 @@ function startQuiz() {
 
   const heading = document.createElement("h1");
   heading.textContent = "TR-ARMY";
+  container.appendChild(heading);
 
   const subtitle = document.createElement("p");
   subtitle.className = "description";
-  subtitle.textContent = "Soruları cevaplayın. Cevaplarınızı testi bitirene kadar değiştirebilirsiniz.";
-
-  container.appendChild(heading);
+  subtitle.textContent =
+    "Merhaba " + username + "! Cevaplarınızı seçin. Test bitene kadar değiştirebilirsiniz.";
   container.appendChild(subtitle);
 
   questions.forEach((question, index) => {
@@ -333,12 +713,18 @@ function startQuiz() {
   finishButton.className = "finish-button";
   finishButton.textContent = "TESTİ BİTİR →";
   finishButton.onclick = finishQuiz;
-
   container.appendChild(finishButton);
 
   const message = document.createElement("p");
   message.id = "message";
   container.appendChild(message);
+
+  const footer = document.createElement("div");
+  footer.className = "footer";
+  footer.textContent = "BTS · ARMY CULTURE · T-ARMY QUIZ V2";
+  container.appendChild(footer);
+
+  window.scrollTo(0, 0);
 }
 
 function createQuestionCard(question, index, container) {
@@ -348,11 +734,22 @@ function createQuestionCard(question, index, container) {
 
   const number = document.createElement("div");
   number.className = "question-number";
-  number.textContent = "QUESTION " + String(index + 1).padStart(2, "0");
+  number.textContent =
+    "QUESTION " + String(index + 1).padStart(2, "0");
 
   const title = document.createElement("p");
   title.className = "question-title";
   title.textContent = question.question;
+
+  card.appendChild(number);
+  card.appendChild(title);
+
+  if (question.image) {
+    const visual = document.createElement("div");
+    visual.className = "visual-placeholder";
+    visual.textContent = "GÖRSEL EKLENECEK";
+    card.appendChild(visual);
+  }
 
   const options = document.createElement("div");
   options.className = "options";
@@ -379,13 +776,9 @@ function createQuestionCard(question, index, container) {
     };
 
     options.appendChild(button);
-
   });
 
-  card.appendChild(number);
-  card.appendChild(title);
   card.appendChild(options);
-
   container.appendChild(card);
 }
 
@@ -411,7 +804,9 @@ function finishQuiz() {
       score++;
     }
 
-    const options = document.querySelectorAll("#options-" + index + " .option");
+    const options = document.querySelectorAll(
+      "#options-" + index + " .option"
+    );
 
     options.forEach((button, optionIndex) => {
 
@@ -429,8 +824,7 @@ function finishQuiz() {
 
   });
 
-  const finishButton = document.querySelector(".finish-button");
-  finishButton.remove();
+  document.querySelector(".finish-button").remove();
 
   const result = document.createElement("div");
   result.className = "result-panel";
@@ -446,15 +840,20 @@ function finishQuiz() {
   const explanation = document.createElement("p");
   explanation.className = "result-text";
   explanation.textContent =
-    username + ", testi tamamladınız. " +
+    username + ", " + questions.length +
+    " sorudan " + score + " tanesini doğru cevapladınız. " +
     "Cevaplanmayan soru sayısı: " + unanswered + ".";
 
   result.appendChild(title);
   result.appendChild(scoreText);
   result.appendChild(explanation);
 
-  document.querySelector(".container").appendChild(result);
+  document.getElementById("mainContainer").appendChild(result);
 
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
 }
 
 </script>
